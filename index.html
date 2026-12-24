@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR GROUP | Global Sourcing</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #111214;
+    --card: #191a1d;
+    --gold: #b69a65;
+    --white: #f5f5f5;
+    --gray: #a5a5a5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+header {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+select, input, textarea {
+    font: inherit;
+}
+
+.language {
+    background: #222;
+    color: white;
+    border: 1px solid var(--gold);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.hero {
+    min-height: 430px;
+    padding: 100px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+      linear-gradient(90deg, #111214 10%, #111214dd 65%, #11121499);
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    max-width: 750px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 600px;
+    color: var(--gray);
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    width: fit-content;
+    background: var(--gold);
+    color: #111;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    opacity: .85;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--gold);
+}
+
+.subtitle {
+    color: var(--gray);
+    margin-bottom: 35px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid #303030;
+    padding: 30px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.service-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--gray);
+}
+
+.about {
+    background: #17181a;
+}
+
+.about p {
+    color: var(--gray);
+    max-width: 750px;
+}
+
+.request-box {
+    max-width: 700px;
+    margin: auto;
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+form {
+    display: grid;
+    gap: 15px;
+}
+
+label {
+    font-size: 14px;
+    color: var(--gold);
+}
+
+input, textarea {
+    width: 100%;
+    background: #101113;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 13px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group {
+    display: grid;
+    gap: 7px;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #333;
+    color: var(--gray);
+}
+
+footer span {
+    color: var(--gold);
+}
+
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] header {
+    flex-direction: row-reverse;
+}
+
+@media(max-width: 600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    section {
+        padding: 55px 7%;
+    }
+
+    .request-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">HR <span>GROUP</span></div>
+
+    <nav>
+        <a href="#home" data-i="home">Home</a>
+        <a href="#services" data-i="services">Services</a>
+        <a href="#about" data-i="about">About</a>
+        <a href="#request" data-i="request">Request</a>
+
+        <select class="language" id="language" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ku">کوردی</option>
+            <option value="ar">العربية</option>
+        </select>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <h1 data-i="heroTitle">
+        Your Global Sourcing
+        <span>Partner</span>
+    </h1>
+
+    <p data-i="heroText">
+        Connecting businesses and customers with products
+        and suppliers from China and Turkey.
+    </p>
+
+    <a href="#request" class="btn" data-i="heroButton">
+        Start Your Request
+    </a>
+</section>
+
+<section id="services">
+    <h2 class="section-title">
+        <span data-i="our">Our</span>
+        <span data-i="servicesTitle">Services</span>
+    </h2>
+
+    <p class="subtitle" data-i="servicesText">
+        Reliable sourcing solutions for your needs.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3 data-i="china">China Sourcing</h3>
+            <p data-i="chinaText">
+                Find products and connect with suppliers
+                in China.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3 data-i="turkey">Turkey Sourcing</h3>
+            <p data-i="turkeyText">
+                Discover products and suppliers from Turkey.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3 data-i="custom">Custom Requests</h3>
+            <p data-i="customText">
+                Request any product, even if it is not
+                currently available.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title" data-i="aboutTitle">
+        About HR GROUP
+    </h2>
+
+    <p data-i="aboutText">
+        HR GROUP connects customers with international
+        sourcing opportunities. Our goal is to make finding
+        and requesting products easier through China and Turkey.
+    </p>
+</section>
+
+<section id="request">
+    <h2 class="section-title" data-i="requestTitle">
+        Product Request
+    </h2>
+
+    <p class="subtitle" data-i="requestText">
+        Tell us what you need. We will review your request.
+    </p>
+
+    <div class="request-box">
+
+        <form id="requestForm">
+
+            <div class="form-group">
+                <label for="customerName" data-i="name">
+                    Your Name
+                </label>
+                <input id="customerName" type="text"
+                       required maxlength="100">
+            </div>
+
+            <div class="form-group">
+                <label for="phone" data-i="phone">
+                    Phone Number
+                </label>
+                <input id="phone" type="tel"
+                       required maxlength="30">
+            </div>
+
+            <div class="form-group">
+                <label for="productName" data-i="product">
+                    Product Name
+                </label>
+                <input id="productName" type="text"
+                       required maxlength="150">
+            </div>
+
+            <div class="form-group">
+                <label for="country" data-i="country">
+                    Source Country
+                </label>
+
+                <select id="country" class="language" required>
+                    <option value="" data-i="choose">
+                        Select Country
+                    </option>
+                    <option value="China" data-i="china">
+                        China
+                    </option>
+                    <option value="Turkey" data-i="turkey">
+                        Turkey
+                    </option>
+                    <option value="Other" data-i="other">
+                        Other Country
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="details" data-i="details">
+                    Describe Your Request
+                </label>
+                <textarea id="details" required
+                          maxlength="2000"></textarea>
+            </div>
+
+            <button class="btn" id="submitButton"
+                    type="submit" data-i="send">
+                SEND REQUEST
+            </button>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 <span>HR GROUP</span>.
+       <span data-i="rights">All Rights Reserved.</span>
+    </p>
+</footer>
+
+<script type="module">
+
+import { createClient } from
+"https://esm.sh/@supabase/supabase-js@2";
+
+/* SUPABASE CONNECTION */
+
+const SUPABASE_URL =
+"https://kufejgcmdteeyaytntfu.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_dKNhyRWAU7G5btzLN8A86Q_g6mCIxac";
+
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+/* TRANSLATIONS */
+
+const translations = {
+
+en: {
+home:"Home",
+services:"Services",
+about:"About",
+request:"Request",
+heroTitle:'Your Global Sourcing <span>Partner</span>',
+heroText:"Connecting businesses and customers with products and suppliers from China and Turkey.",
+heroButton:"Start Your Request",
+our:"Our",
+servicesTitle:"Services",
+servicesText:"Reliable sourcing solutions for your needs.",
+china:"China Sourcing",
+chinaText:"Find products and connect with suppliers in China.",
+turkey:"Turkey Sourcing",
+turkeyText:"Discover products and suppliers from Turkey.",
+custom:"Custom Requests",
+customText:"Request any product, even if it is not currently available.",
+aboutTitle:"About HR GROUP",
+aboutText:"HR GROUP connects customers with international sourcing opportunities. Our goal is to make finding and requesting products easier through China and Turkey.",
+requestTitle:"Product Request",
+requestText:"Tell us what you need. We will review your request.",
+name:"Your Name",
+phone:"Phone Number",
+product:"Product Name",
+country:"Source Country",
+choose:"Select Country",
+other:"Other Country",
+details:"Describe Your Request",
+send:"SEND REQUEST",
+rights:"All Rights Reserved.",
+sending:"Sending your request...",
+success:"Your request was submitted successfully!",
+error:"Something went wrong. Please try again."
+},
+
+ku: {
+home:"سەرەتا",
+services:"خزمەتگوزارییەکان",
+about:"دەربارە",
+request:"داواکاری",
+heroTitle:'هاوبەشی جیهانی <span>بازرگانییەکەت</span>',
+heroText:"بەستنی کڕیار و بازرگانان بە بەرهەم و دابینکەرانی چین و تورکیا.",
+heroButton:"داواکارییەکەت دەست پێ بکە",
+our:"خزمەتگوزارییە",
+servicesTitle:"کانمان",
+servicesText:"چارەسەری دابینکردنی بەرهەم بۆ پێداویستییەکانت.",
+china:"دابینکردن لە چین",
+chinaText:"دۆزینەوەی بەرهەم و پەیوەندی بە دابینکەرانی چین.",
+turkey:"دابینکردن لە تورکیا",
+turkeyText:"دۆزینەوەی بەرهەم و دابینکەرانی تورکیا.",
+custom:"داواکاری تایبەت",
+customText:"هەر بەرهەمێک داوا بکە، تەنانەت ئەگەر ئێستا بەردەست نەبێت.",
+aboutTitle:"دەربارەی HR GROUP",
+aboutText:"HR GROUP کڕیاران بە هەلی دابینکردنی بەرهەم لە جیهانەوە دەبەستێتەوە. ئامانجمان ئاسانکردنی دۆزینەوە و داواکردنی بەرهەمە لە چین و تورکیا.",
+requestTitle:"داواکاری بەرهەم",
+requestText:"پێمان بڵێ چی پێویستتە. داواکارییەکەت پشکنین دەکەین.",
+name:"ناوی تەواو",
+phone:"ژمارەی مۆبایل",
+product:"ناوی بەرهەم",
+country:"وڵاتی دابینکردن",
+choose:"وڵات هەڵبژێرە",
+other:"وڵاتێکی تر",
+details:"وردەکاری داواکارییەکەت",
+send:"ناردنی داواکاری",
+rights:"هەموو مافەکان پارێزراون.",
+sending:"داواکارییەکەت دەنێردرێت...",
+success:"داواکارییەکەت بە سەرکەوتوویی نێردرا!",
+error:"هەڵەیەک ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە."
+},
+
+ar: {
+home:"الرئيسية",
+services:"الخدمات",
+about:"من نحن",
+request:"طلب",
+heroTitle:'شريكك العالمي في <span>التوريد</span>',
+heroText:"نربط العملاء والشركات بالمنتجات والموردين من الصين وتركيا.",
+heroButton:"ابدأ طلبك",
+our:"خدماتنا",
+servicesTitle:"المميزة",
+servicesText:"حلول موثوقة لتوفير المنتجات التي تحتاجها.",
+china:"التوريد من الصين",
+chinaText:"ابحث عن المنتجات وتواصل مع الموردين في الصين.",
+turkey:"التوريد من تركيا",
+turkeyText:"اكتشف المنتجات والموردين من تركيا.",
+custom:"طلبات خاصة",
+customText:"اطلب أي منتج حتى لو لم يكن متوفراً حالياً.",
+aboutTitle:"عن HR GROUP",
+aboutText:"تربط HR GROUP العملاء بفرص التوريد الدولية. هدفنا تسهيل العثور على المنتجات وطلبها من الصين وتركيا.",
+requestTitle:"طلب منتج",
+requestText:"أخبرنا بما تحتاج إليه وسنراجع طلبك.",
+name:"الاسم الكامل",
+phone:"رقم الهاتف",
+product:"اسم المنتج",
+country:"بلد التوريد",
+choose:"اختر البلد",
+other:"بلد آخر",
+details:"تفاصيل الطلب",
+send:"إرسال الطلب",
+rights:"جميع الحقوق محفوظة.",
+sending:"جارٍ إرسال طلبك...",
+success:"تم إرسال طلبك بنجاح!",
+error:"حدث خطأ. يرجى المحاولة مرة أخرى."
+}
+
+};
+
+/* LANGUAGE SWITCHING */
+
+const languageSelect =
+document.getElementById("language");
+
+function changeLanguage(lang) {
+
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+
+    document.documentElement.dir =
+        lang === "ar" || lang === "ku"
+        ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i]").forEach(el => {
+        const key = el.dataset.i;
+
+        if (t[key] !== undefined) {
+            el.innerHTML = t[key];
+        }
+    });
+
+    document.getElementById("message").textContent = "";
+}
+
+languageSelect.addEventListener("change", e => {
+    changeLanguage(e.target.value);
+});
+
+changeLanguage("en");
+
+/* SUBMIT CUSTOMER REQUEST */
+
+const form = document.getElementById("requestForm");
+const message = document.getElementById("message");
+const submitButton = document.getElementById("submitButton");
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const lang = languageSelect.value;
+    const t = translations[lang];
+
+    const customerName =
+        document.getElementById("customerName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const productName =
+        document.getElementById("productName").value.trim();
+
+    const country =
+        document.getElementById("country").value;
+
+    const details =
+        document.getElementById("details").value.trim();
+
+    if (!customerName || !phone || !productName ||
+        !country || !details) {
+        message.textContent = t.error;
+        return;
+    }
+
+    submitButton.disabled = true;
+    message.textContent = t.sending;
+
+    const requestDescription =
+        "Source Country: " + country +
+        "\nDetails: " + details;
+
+    try {
+
+        const { error } = await supabase
+            .from("customer_requests")
+            .insert([
+                {
+                    customer_name: customerName,
+                    phone: phone,
+                    product_name: productName,
+                    description: requestDescription
+                }
+            ]);
+
+        if (error) {
+            throw error;
+        }
+
+        message.textContent = t.success;
+        message.style.color = "#b69a65";
+
+        form.reset();
+
+    } catch (error) {
+
+        console.error("Request error:", error);
+
+        message.textContent = t.error;
+        message.style.color = "#ff7777";
+
+    } finally {
+
+        submitButton.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
